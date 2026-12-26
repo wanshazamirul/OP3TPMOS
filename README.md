@@ -1,5 +1,12 @@
 # OnePlus 3T Nura / postmarketOS (OP3TPMOS)
 
+![Device: OnePlus 3T](https://img.shields.io/badge/device-OnePlus%203T-2563eb?style=flat-square)
+![Arch: aarch64](https://img.shields.io/badge/arch-aarch64-0f766e?style=flat-square)
+![Base: Nura / postmarketOS](https://img.shields.io/badge/base-Nura%20%2F%20postmarketOS-7c3aed?style=flat-square)
+![License: MIT](https://img.shields.io/badge/license-MIT-111827?style=flat-square)
+
+![OnePlus 3T build and flash flow](docs/build-flow.svg)
+
 Build notes, device package changes and the build log for running Nura
 (postmarketOS-based) on the OnePlus 3T (`oneplus-oneplus3t`), hostname
 `op3t`.
@@ -21,6 +28,16 @@ flashable zip from scratch.
 - pmaports channel: `v25.12`
 - Flash method: TWRP Android recovery zip, installed to `userdata`
 
+## Status
+
+| Area | Status | Notes |
+|---|---|---|
+| Boot | Working | Console image boots from `userdata` after TWRP recovery-zip install |
+| Storage | Working | 4Kn UFS rootfs patch included (`deviceinfo_rootfs_image_sector_size="4096"`) |
+| Panel / kernel | Working | `s6e3fa5` kernel with `pcie_aspm=off pci=nomsi` |
+| Headless use | Working | Console UI, SSH keys enabled; suitable for headless/container workloads |
+| Upstream device support | Mostly working | WiFi, touch, USB, Bluetooth and OTG work; display and 3D acceleration are partial, see the [device wiki](https://wiki.postmarketos.org/wiki/OnePlus_3T_(oneplus-oneplus3t)) |
+
 ## What is in this repo, and what is not
 
 Included (small, custom or useful for audit):
@@ -33,6 +50,8 @@ Included (small, custom or useful for audit):
 | `config/pmbootstrap_v3.cfg` | Config used for the build (device, kernel, channel, user, hostname) |
 | `config/workdir.cfg` | pmbootstrap workdir metadata (chroot channels/dates) |
 | `logs/README.md` | Note: full log omitted from public repo (contains local paths/usernames) |
+| `docs/build-flow.svg` | Build pipeline and artifacts diagram |
+| `LICENSE` | MIT license for repo docs/scripts/config |
 
 Not in git (big or fetched automatically):
 
@@ -219,3 +238,11 @@ After reboot, log in as the user you created on the console, or over SSH
   `v25.12`; newer pmbootstrap/pmaports may change options or package layout.
 - Flashing zips are build outputs, not source; keep the exported zip (or build
   again) rather than expecting it in git.
+
+## License
+
+Repository documentation, scripts and configs are MIT licensed (see `LICENSE`).
+The files under `pmaports/` are from upstream pmaports: the device package is
+MIT licensed, while the firmware package recipe fetches proprietary vendor
+blobs which remain under their own terms. `pmbootstrap` and other upstream
+components retain their upstream licenses.
